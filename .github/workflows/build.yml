@@ -23,7 +23,7 @@ jobs:
       - name: Compile
         run: |
           arduino-cli compile \
-            --fqbn "esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=no_ota,USBMode=hwcdc,CDCOnBoot=cdc" \
+            --fqbn "esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=no_ota" \
             --output-dir out \
             firmware/lingyue
           ls -l out
