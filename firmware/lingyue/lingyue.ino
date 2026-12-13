@@ -136,8 +136,10 @@ static void subscribeAll() {
     for (auto &ch : *chars) {
       BLERemoteCharacteristic *c = ch.second;
       if (c->canNotify() || c->canIndicate()) {
-        c->registerForNotify(notifyCB, true);
-        Serial.printf("%s SUB %s\n", TAG, c->getUUID().toString().c_str());
+        bool useNotify = c->canNotify();
+        c->registerForNotify(notifyCB, useNotify);
+        Serial.printf("%s SUB %s %s\n", TAG, c->getUUID().toString().c_str(),
+                      useNotify ? "notify" : "indicate");
       }
     }
   }
@@ -303,8 +305,14 @@ static void subChar(const String &uuid, bool on) {
     Serial.printf("%s CHAR_NOT_NOTIFIABLE %s\n", TAG, uuid.c_str());
     return;
   }
-  c->registerForNotify(on ? notifyCB : nullptr, true);
-  Serial.printf("%s SUB %s %s\n", TAG, uuid.c_str(), on ? "ON" : "OFF");
+  if (on) {
+    bool useNotify = c->canNotify();
+    c->registerForNotify(notifyCB, useNotify);
+    Serial.printf("%s SUB %s %s\n", TAG, uuid.c_str(), useNotify ? "notify" : "indicate");
+  } else {
+    c->registerForNotify(nullptr, c->canNotify());
+    Serial.printf("%s SUB %s OFF\n", TAG, uuid.c_str());
+  }
 }
 
 static void readAll() {
