@@ -207,7 +207,6 @@ static bool connectAddress(const String &addr, uint8_t type) {
   Serial.printf("%s CONNECTED %s mtu=%u\n", TAG, addr.c_str(), client->getMTU());
   delay(300);
   printGatt();
-  subscribeAll();
   return true;
 }
 
