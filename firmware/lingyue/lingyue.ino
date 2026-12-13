@@ -160,9 +160,8 @@ static void printGatt() {
     if (!chars) continue;
     for (auto &ch : *chars) {
       BLERemoteCharacteristic *c = ch.second;
-      uint8_t p = c->getProperties();
-      Serial.printf("%s  CHAR %s props=0x%02x%s%s%s%s\n", TAG,
-                    c->getUUID().toString().c_str(), p,
+      Serial.printf("%s  CHAR %s%s%s%s%s\n", TAG,
+                    c->getUUID().toString().c_str(),
                     c->canRead() ? " read" : "",
                     c->canWrite() ? " write" : "",
                     c->canNotify() ? " notify" : "",
@@ -290,8 +289,8 @@ static void writeChar(const String &uuid, const String &hex, bool response) {
     Serial.printf("%s BAD_HEX\n", TAG);
     return;
   }
-  bool ok = c->writeValue(data.data(), data.size(), response);
-  Serial.printf("%s WRITE %s len=%u ok=%d\n", TAG, uuid.c_str(), (unsigned)data.size(), ok);
+  c->writeValue(data.data(), data.size(), response);
+  Serial.printf("%s WRITE %s len=%u\n", TAG, uuid.c_str(), (unsigned)data.size());
 }
 
 static void subChar(const String &uuid, bool on) {
